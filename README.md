@@ -120,14 +120,7 @@ npx live-server
 > Web Serial API desteği için Google Chrome veya
 > Microsoft Edge kullanılması önerilir.
 
-## Planlanan Geliştirmeler
 
-- Farklı el hareketlerinin tanımlanması
-- İki elin eş zamanlı olarak algılanması
-- Farklı el açılarında parmak sayma doğruluğunun artırılması
-- El hareketleriyle farklı elektronik bileşenlerin kontrol edilmesi
-- Görüntü işleme performansının optimizasyonu
-- Kullanıcı arayüzünün iyileştirilmesi
 
 ## Projenin Amacı
 
