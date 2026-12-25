@@ -1,82 +1,143 @@
-# Hand Gesture LED Control
+# El Hareketleri ile Akıllı LED Kontrol Sistemi
 
-MediaPipe ve Arduino kullanılarak geliştirilen, el hareketleriyle
-gerçek zamanlı LED kontrolü sağlayan bir bilgisayarlı görü uygulamasıdır.
+Bilgisayarlı görü (Computer Vision) ve Arduino teknolojilerini
+bir araya getiren gerçek zamanlı bir el hareketi kontrol sistemidir.
 
-## Projenin Amacı
+Kamera üzerinden alınan görüntüler MediaPipe Hand Landmarker
+modeli ile analiz edilir. Açık parmak sayısı hesaplanarak
+Arduino'ya bağlı LED'lerin kontrol edilmesi sağlanır.
 
-Kamera üzerinden el hareketlerini algılayarak açık parmak sayısını
-belirlemek ve Arduino'ya bağlı LED'leri kontrol etmektir.
+## Özellikler
+
+- Gerçek zamanlı el ve parmak noktalarının tespiti
+- El üzerindeki 21 referans noktasının görüntülenmesi
+- Açık parmak sayısının hesaplanması
+- Arduino ile seri port haberleşmesi
+- El hareketleriyle 4 adet LED'in kontrol edilmesi
+- Anlık parmak sayısı ve LED durumunun görüntülenmesi
+- El algılanmadığında LED'lerin otomatik olarak söndürülmesi
 
 ## Kullanılan Teknolojiler
 
-- HTML / CSS
-- JavaScript
-- MediaPipe Hand Landmarker
-- Web Serial API
-- Arduino Uno
-- C++
+| Teknoloji | Kullanım Amacı |
+| --- | --- |
+| HTML5 & CSS3 | Kullanıcı arayüzü |
+| JavaScript | Uygulama ve görüntü analizi |
+| MediaPipe Hand Landmarker | El ve parmak noktalarının tespiti |
+| TensorFlow Lite | Model çıkarımı |
+| Canvas API | Görüntü ve el noktalarının çizilmesi |
+| Web Serial API | Arduino ile haberleşme |
+| Arduino Uno R3 | Donanım kontrolü |
+| C++ | Arduino programlama |
 
-## Çalışma Mantığı
+## Çalışma Prensibi
 
-- Kamera üzerinden gerçek zamanlı el tespiti yapılır.
-- MediaPipe ile el üzerindeki 21 referans noktası belirlenir.
-- Parmak uçları ve eklem koordinatları karşılaştırılarak
-  açık parmak sayısı hesaplanır.
-- Hesaplanan değer Web Serial API aracılığıyla Arduino'ya gönderilir.
-- Arduino, gelen komuta göre LED'leri yakar veya söndürür.
+1. Kamera üzerinden gerçek zamanlı görüntü alınır.
+2. MediaPipe ile el üzerindeki 21 referans noktası tespit edilir.
+3. Parmak uçları ve eklem koordinatları karşılaştırılır.
+4. Açık parmak sayısı hesaplanır.
+5. Hesaplanan değer LED sayısına göre sınırlandırılır.
+6. Web Serial API üzerinden Arduino'ya komut gönderilir.
+7. Arduino, gelen komuta göre LED'leri yakar veya söndürür.
+8. El algılanmadığında Arduino'ya `0` komutu gönderilir.
+
+## Parmak Sayısı Hesaplama
+
+MediaPipe Hand Landmarker modeli tarafından tespit edilen
+el noktalarının koordinatları kullanılır.
+
+- İşaret, orta, yüzük ve serçe parmak için dikey (Y)
+  koordinatları karşılaştırılır.
+- Başparmak için yatay (X) koordinatları arasındaki
+  mesafeler karşılaştırılır.
+- Açık olduğu belirlenen her parmak için sayaç artırılır.
+
+Sistemde 4 adet LED bulunduğundan maksimum LED sayısı
+`Math.min()` fonksiyonu ile sınırlandırılır.
 
 ## LED Kontrolü
 
 | Açık Parmak Sayısı | Yanan LED Sayısı |
-|--------------------|-----------------|
-| 0                  | 0               |
-| 1                  | 1               |
-| 2                  | 2               |
-| 3                  | 3               |
-| 4                  | 4               |
-| 5                  | 4               |
+| --- | --- |
+| 0 | 0 |
+| 1 | 1 |
+| 2 | 2 |
+| 3 | 3 |
+| 4 | 4 |
+| 5 | 4 |
 
-## Kullanılan Donanımlar
+## Sistem Mimarisi
 
-- Arduino Uno
-- Breadboard
+```mermaid
+flowchart TD
+    A[Kamera] --> B[MediaPipe Hand Landmarker]
+    B --> C[El Noktalarının Tespiti]
+    C --> D[Parmak Sayısı Hesaplama]
+    D --> E[Web Serial API]
+    E --> F[Arduino Uno R3]
+    F --> G[LED 1]
+    F --> H[LED 2]
+    F --> I[LED 3]
+    F --> J[LED 4]
+```
+
+## Donanım Gereksinimleri
+
+- Arduino Uno R3
 - 4 adet LED
-- 4 adet 220 Ω direnç
+- 4 adet 220 ohm direnç
+- Breadboard
 - Jumper kablolar
-- Bilgisayar kamerası
+- USB kablosu
+- Kamera
 
 ## Arduino Pin Bağlantıları
 
-| LED   | Dijital Pin |
-|-------|-------------|
-| LED 1 | 6           |
-| LED 2 | 5           |
-| LED 3 | 4           |
-| LED 4 | 2           |
+| Donanım | Dijital Pin |
+| --- | --- |
+| LED 1 | 6 |
+| LED 2 | 5 |
+| LED 3 | 4 |
+| LED 4 | 2 |
 
-Seri haberleşme hızı: 9600 baud.
+Seri haberleşme hızı: `9600 baud`
 
-## Projeyi Çalıştırma
+## Kurulum ve Çalıştırma
 
 1. Arduino kodunu Arduino IDE üzerinden karta yükleyin.
-2. Serial Monitor'ü kapatın.
+2. Arduino Serial Monitor ekranını kapatın.
 3. Proje klasöründe terminali açın.
 4. Aşağıdaki komutu çalıştırın:
 
-    npx live-server
+```bash
+npx live-server
+```
 
-5. Chrome veya Edge üzerinden projeyi açın.
-6. Arduino'ya Bağlan butonuna basarak ilgili COM portunu seçin.
-7. Kamerayı başlatın ve el hareketleriyle LED'leri kontrol edin.
+5. Tarayıcı üzerinden proje sayfasını açın.
+6. Arduino bağlantısını gerçekleştirin.
+7. Kamerayı başlatarak sistemi test edin.
 
-## Proje Hakkında
+> Web Serial API desteği için Google Chrome veya
+> Microsoft Edge kullanılması önerilir.
 
-Bu proje, bilgisayarlı görü ve gömülü sistem teknolojilerini
-bir araya getirmek amacıyla geliştirilmiştir.
+## Planlanan Geliştirmeler
 
-Parmak sayma algoritması, elin dik ve avuç içinin kameraya
-dönük olduğu durumlar için tasarlanmıştır.
+- Farklı el hareketlerinin tanımlanması
+- İki elin eş zamanlı olarak algılanması
+- Farklı el açılarında parmak sayma doğruluğunun artırılması
+- El hareketleriyle farklı elektronik bileşenlerin kontrol edilmesi
+- Görüntü işleme performansının optimizasyonu
+- Kullanıcı arayüzünün iyileştirilmesi
+
+## Projenin Amacı
+
+Derin öğrenme, bilgisayarlı görü ve gömülü sistem
+teknolojilerini bir araya getirerek gerçek zamanlı,
+temassız bir donanım kontrol sistemi geliştirmektir.
+
+Bu proje eğitim ve prototip geliştirme amacıyla
+hazırlanmıştır.
+
 ## Proje Demosu
 
 
