@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Hareketi ile LED Kontrolü</title>
+
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #e8def8;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background-color: #6750a4;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        canvas {
+            background-color: #000;
+            border: 2px solid #6750a4;
+            border-radius: 12px;
+            max-width: 100%;
+            margin-top: 20px;
+        }
+
+        .bilgiler {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .kutu {
+            background-color: #242424;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 140px;
+        }
+
+        .kutu h3 {
+            color: #b9a7df;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>El Hareketi ile LED Kontrolü</h1>
+    <p>Computer Vision • MediaPipe • Arduino</p>
+
+    <button id="baslat">Kamerayı Başlat</button>
+    <button id="durdur" disabled>Durdur</button>
+    <button id="baglan">Arduino'ya Bağlan</button>
+
+    <video id="kamera" autoplay playsinline muted hidden></video>
+
+    <div>
+        <canvas id="tuval" width="640" height="480"></canvas>
+    </div>
+
+    <div class="bilgiler">
+
+        <div class="kutu">
+            <h3>El Durumu</h3>
+            <p id="elDurumu">Bekleniyor</p>
+        </div>
+
+        <div class="kutu">
+            <h3>Parmak Sayısı</h3>
+            <p id="parmakSayisi">0</p>
+        </div>
+
+        <div class="kutu">
+            <h3>LED Durumu</h3>
+            <p id="ledDurumu">Kapalı</p>
+        </div>
+
+        <div class="kutu">
+            <h3>Arduino Bağlantısı</h3>
+            <p id="arduinoDurumu">Bağlı değil</p>
+        </div>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
