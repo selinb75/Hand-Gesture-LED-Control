@@ -134,7 +134,9 @@ hazırlanmıştır.
 ## Proje Demosu
 
 
-https://github.com/user-attachments/assets/16cc9b64-1242-4bd5-ac90-e36761fc5814
+
+https://github.com/user-attachments/assets/c187dfb1-80c8-4e4b-8a68-9e956f095cd8
+
 
 
 
